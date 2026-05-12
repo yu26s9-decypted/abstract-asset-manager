@@ -5,15 +5,13 @@ public abstract class Asset {
     String dateAccquired;
     double originalCost;
 
-    public Asset(String description, String dateAccquired, double originalCost) {
+    public Asset(String description, String dateAcquired, double originalCost) {
         this.description = description;
-        this.dateAccquired = dateAccquired;
+        this.dateAccquired = dateAcquired;
         this.originalCost = originalCost;
     }
 
-    public Asset(String description){
-        this.description = description;
-    }
+
 
     public String getDescription() {
         return description;
@@ -39,9 +37,7 @@ public abstract class Asset {
         this.originalCost = originalCost;
     }
 
-    public double getValue(){
-        return originalCost;
-    }
+    public abstract double getValue();
 
     @Override
     public String toString() {

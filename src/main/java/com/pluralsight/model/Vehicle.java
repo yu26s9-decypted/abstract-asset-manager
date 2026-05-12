@@ -42,11 +42,10 @@ public class Vehicle extends Asset{
 
 
     public double calculateValue(){
-        year = getYear();
 
-        LocalDate vehicleAccquiredDate = LocalDate.parse(dateAccquired);
+        LocalDate yearOfVehicle = LocalDate.of(year, 1 , 1);
         LocalDate now = LocalDate.now();
-        long year = ChronoUnit.YEARS.between(vehicleAccquiredDate, now);
+        long year = ChronoUnit.YEARS.between(yearOfVehicle, now);
         System.out.println();
         double depreciationPercentage;
         if(year <= 3 && year >= 0){

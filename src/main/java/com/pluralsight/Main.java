@@ -1,11 +1,9 @@
 package com.pluralsight;
 
-import com.pluralsight.model.Asset;
-import com.pluralsight.model.Cash;
-import com.pluralsight.model.House;
-import com.pluralsight.model.Vehicle;
+import com.pluralsight.model.*;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 public class Main {
     static void main() {
@@ -16,7 +14,7 @@ public class Main {
         House h = new House(
                 "Suburban Family Home",
                 "2025-08-12",
-                1250000,
+                400000,
                 "123 Smith St, NJ",
                 1,
                 2400,
@@ -26,7 +24,7 @@ public class Main {
         House h2 = new House(
                 "Beach Vacation Home",
                 "2025-06-10",
-                1850000,
+                350000,
                 "121 Smith Blvd, NY",
                 2,
                 3200,
@@ -51,13 +49,37 @@ public class Main {
                 64000
         );
 
-        Cash cash = new Cash("Stashed Money Under Bed", 2520);
+        Cash cash = new Cash(
+                "Stashed Money Under Bed",
+                "2026-06-12",
+                4500
+
+        );
+
+
+        Random r = new Random();
+        double sharePrice = r.nextDouble(200.00, 672.85);
+        double val = r.nextDouble(-20, 50);
+        double randomizer = sharePrice - (val);
+        System.out.println(val);
+        System.out.println(randomizer);
+
+        Stock stock = new Stock(
+                "Apple",
+                "2026-01-20",
+                2700,
+                "APPL",
+                12.01255,
+                randomizer
+
+                );
 
         a.add(h);
         a.add(h2);
         a.add(v1);
         a.add(v2);
         a.add(cash);
+        a.add(stock);
 
         String msg = "";
         for(Asset asset : a){
@@ -71,11 +93,16 @@ public class Main {
              networth += car.getValue();
          } else if (asset instanceof Cash){
              Cash c = (Cash) asset;
-             msg = String.format("Hidden Cash Location: %s, Amount: $%,.2f", cash.getDescription(), cash.getValue());
-             networth += cash.getValue();
+             msg = String.format("Hidden Cash Location: %s, Amount: $%,.2f", c.getDescription(), c.getValue());
+             networth += c.getValue();
+         } else if(asset instanceof Stock){
+             Stock s = (Stock) asset;
+             msg = String.format("Stock %s, # Share: %.5f Value Per Share: $%,.2f Gains: $%,.2f", s.getStockTicker(), s.getNumOfShare(), s.getValuePerShare(), s.getValue());
+             networth += s.getValue();
          }
-            System.out.printf("%s\n", msg);
+            System.out.printf("%s%n", msg);
         }
+
 
 
         System.out.printf("Your total networth is $%,.2f", networth);

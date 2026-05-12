@@ -1,24 +1,13 @@
 package com.pluralsight.model;
 
 public class Cash extends Asset{
-    double stashedCash;
 
-    public Cash( String description, double stashedCash) {
-        super(description);
-        this.stashedCash = stashedCash;
+    public Cash(String description, String dateAccquired, double originalCost) {
+        super(description, dateAccquired, originalCost);
     }
-
-    public double getStashedCash() {
-        return stashedCash;
-    }
-
-    public void setStashedCash(double stashedCash) {
-        this.stashedCash = stashedCash;
-    }
-
 
     public double getValue(){
-        return stashedCash;
+        return originalCost;
     }
 
 
