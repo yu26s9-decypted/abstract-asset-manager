@@ -7,7 +7,8 @@ import java.util.Random;
 
 public class Main {
     static void main() {
-        ArrayList<Asset> a = new ArrayList<>();
+
+        Person p = new Person("John", "Doe");
         double networth = 0;
 
 
@@ -56,10 +57,9 @@ public class Main {
 
         );
 
-
         Random r = new Random();
         double sharePrice = r.nextDouble(200.00, 672.85);
-        double val = r.nextDouble(-20, 50);
+        double val = r.nextDouble(-30, 50);
         double randomizer = sharePrice - (val);
         System.out.println(val);
         System.out.println(randomizer);
@@ -71,18 +71,25 @@ public class Main {
                 "APPL",
                 12.01255,
                 randomizer
-
                 );
 
-        a.add(h);
-        a.add(h2);
-        a.add(v1);
-        a.add(v2);
-        a.add(cash);
-        a.add(stock);
+        Retirement r401 = new Retirement(
+                "401k Retirement Account",
+                "2010-01-15",
+                252478.26
+        );
+
+
+        p.getAssets().add(h);
+        p.getAssets().add(h2);
+        p.getAssets().add(v1);
+        p.getAssets().add(v2);
+        p.getAssets().add(cash);
+        p.getAssets().add(stock);
+        p.getAssets().add(r401);
 
         String msg = "";
-        for(Asset asset : a){
+        for(Asset asset : p.getAssets()){
          if(asset instanceof House){
              House house = (House) asset;
              msg = String.format("House is: %s Value of Property: $%.2f", house.getAddress(), house.getValue());
@@ -99,13 +106,18 @@ public class Main {
              Stock s = (Stock) asset;
              msg = String.format("Stock %s, # Share: %.5f Value Per Share: $%,.2f Gains: $%,.2f", s.getStockTicker(), s.getNumOfShare(), s.getValuePerShare(), s.getValue());
              networth += s.getValue();
+         } else if (asset instanceof Retirement) {
+             Retirement retirement = (Retirement) asset;
+             msg = String.format("Your 401k original value: $%,.2f has vested into $%,.2f after %s year", retirement.getOriginalCost(), retirement.getValue(), retirement.getYearVested());
+             networth += retirement.getValue();
          }
-            System.out.printf("%s%n", msg);
+         System.out.printf("%s%n", msg);
+         p.setNetworth(networth);
         }
 
 
 
-        System.out.printf("Your total networth is $%,.2f", networth);
+        System.out.printf("%s %s's total networth is $%,.2f", p.getFirstName(), p.getLastName(), p.getNetworth());
 
 
 
